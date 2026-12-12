@@ -108,6 +108,6 @@ create policy "rueck aendern" on public.rueckmeldungen for update to authenticat
 
 -- 4) Dich selbst als Zentrale eintragen -----------------------------------------
 -- Ersetze die Beispiel-Adresse durch DEINE E-Mail-Adresse und entferne die zwei Striche "--" am Zeilenanfang:
--- insert into public.standorte (name, ansprechpartner, email, rolle)
--- values ('Zentrale', 'Alessandro', 'deine-email@beispiel.de', 'zentrale')
--- on conflict (email) do update set rolle = 'zentrale';
+insert into public.standorte (name, ansprechpartner, email, rolle)
+values ('Zentrale', 'Alessandro', 'mail@gpl360.de', 'zentrale')
+on conflict (email) do update set rolle = 'zentrale';
