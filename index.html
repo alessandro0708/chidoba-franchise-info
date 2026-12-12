@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chidoba Franchise-Info</title>
+<meta name="theme-color" content="#DF353A">
+<link rel="icon" href="chidoba-logo.png">
+<link rel="apple-touch-icon" href="chidoba-logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="chidoba-logo.png" alt="chidoba MEXICAN GRILL" class="logo">
+    <h1>Franchise-Info</h1>
+    <p>Neuigkeiten, Aktionen und Öffnungszeiten von der Zentrale</p>
+    <div class="who" id="who" hidden><span id="who-name"></span> <button class="link" id="logout">Abmelden</button></div>
+  </header>
+
+  <div id="msg" class="note" role="status" aria-live="polite" hidden></div>
+
+  <!-- Anmeldung -->
+  <section id="login" hidden>
+    <div class="card">
+      <h2>Anmelden</h2>
+      <p>Gib deine E-Mail-Adresse ein. Du bekommst einen Anmelde-Link per E-Mail, ein Passwort brauchst du nicht.</p>
+      <form id="login-form">
+        <label for="login-email">E-Mail-Adresse</label>
+        <input id="login-email" type="email" autocomplete="email" required placeholder="name@beispiel.de">
+        <button class="btn full" type="submit" id="login-btn">Anmelde-Link schicken</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Kein Zugang -->
+  <section id="nozugang" hidden>
+    <div class="card">
+      <h2>Noch nicht freigeschaltet</h2>
+      <p>Du bist angemeldet, aber deine E-Mail-Adresse ist noch keinem Standort zugeordnet. Bitte wende dich an die chidoba-Zentrale.</p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="app" hidden>
+    <div class="tabs" role="tablist" id="tabs" hidden>
+      <button role="tab" id="t-p" aria-selected="true">Meldungen</button>
+      <button role="tab" id="t-z" aria-selected="false">Zentrale</button>
+      <button role="tab" id="t-s" aria-selected="false">Standorte</button>
+    </div>
+
+    <div id="partner">
+      <div class="filters" id="filters"></div>
+      <div id="feed"><div class="empty">Lädt …</div></div>
+    </div>
+
+    <div id="zentrale" hidden>
+      <div class="card">
+        <h2 class="top">Neue Meldung</h2>
+        <form id="f">
+          <label for="f-typ">Art</label>
+          <select id="f-typ"><option value="info">Info / Update</option><option value="aktion">Aktion</option><option value="feiertag">Feiertag / Öffnungszeiten</option><option value="dringend">Dringend</option></select>
+          <label for="f-titel">Überschrift</label>
+          <input id="f-titel" maxlength="120" required placeholder="z. B. Neuer Kassentreiber verfügbar">
+          <label for="f-text">Text (kurz halten)</label>
+          <textarea id="f-text" maxlength="2000"></textarea>
+          <div class="row">
+            <div><label for="f-ltxt">Link-Text (optional)</label><input id="f-ltxt" placeholder="z. B. Treiber laden"></div>
+            <div><label for="f-lurl">Link-Adresse</label><input id="f-lurl" placeholder="https://…" inputmode="url"></div>
+          </div>
+          <label class="chk" for="f-ant"><input type="checkbox" id="f-ant"> Rückmeldung der Öffnungszeiten anfordern</label>
+          <button class="btn full" type="submit" id="f-send">An alle Partner senden</button>
+          <div class="meta" id="f-hint"></div>
+        </form>
+      </div>
+      <h2>Gesendet, gelesen und zurückgemeldet</h2>
+      <div id="sent"></div>
+    </div>
+
+    <div id="standorte" hidden>
+      <div class="card">
+        <h2 class="top">Standort hinzufügen</h2>
+        <form id="s-form">
+          <label for="s-name">Standort</label>
+          <input id="s-name" required placeholder="z. B. chidoba Frankfurt Zeil">
+          <div class="row">
+            <div><label for="s-person">Ansprechpartner</label><input id="s-person" placeholder="Vor- und Nachname"></div>
+            <div><label for="s-email">E-Mail</label><input id="s-email" type="email" required placeholder="name@beispiel.de"></div>
+          </div>
+          <label for="s-rolle">Rolle</label>
+          <select id="s-rolle"><option value="partner">Partner (liest und meldet zurück)</option><option value="zentrale">Zentrale (darf Meldungen schreiben)</option></select>
+          <button class="btn full" type="submit">Hinzufügen</button>
+          <div class="meta" id="s-hint"></div>
+        </form>
+      </div>
+      <h2 id="s-count">Alle Standorte</h2>
+      <div id="s-list"></div>
+    </div>
+  </section>
+</div>
+
+<script src="vendor/supabase-2.119.2.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
