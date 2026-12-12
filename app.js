@@ -212,6 +212,23 @@
     }
   }
 
+  // ---------- WhatsApp ----------
+  var APP_URL = location.origin + "/";
+  function waText(p, erinnerung) {
+    var t = erinnerung ? "Erinnerung von der chidoba-Zentrale" : "Neue Meldung von der chidoba-Zentrale";
+    t += "\n\n*" + (NAMES[p.typ] || p.typ) + ": " + p.titel + "*";
+    if (!erinnerung && p.text) t += "\n" + (p.text.length > 300 ? p.text.slice(0, 300) + " …" : p.text);
+    t += "\n\n" + (p.rueckmeldung ? "Bitte in der Franchise-Info lesen und deine Öffnungszeiten melden:" : "Bitte in der Franchise-Info lesen und bestätigen:");
+    t += "\n" + APP_URL;
+    return t;
+  }
+  function waKnopf(p, erinnerung, label) {
+    var a = el("a", "btn wa small", label);
+    a.href = "https://wa.me/?text=" + encodeURIComponent(waText(p, erinnerung));
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  }
+
   // ---------- Zentrale ----------
   function partner() { return state.standorte.filter(function (s) { return s.rolle === "partner"; }); }
   function nameZu(email) {
@@ -263,6 +280,11 @@
       }
 
       var ac = el("div", "actions");
+      ac.appendChild(waKnopf(p, false, "Per WhatsApp teilen"));
+      var offenGesamt = p.rueckmeldung
+        ? ps.filter(function (s) { return !state.rueck.some(function (x) { return x.meldung_id === p.id && x.email.toLowerCase() === s.email.toLowerCase(); }); }).length
+        : fehlt.length;
+      if (offenGesamt) ac.appendChild(waKnopf(p, true, "Erinnerung per WhatsApp"));
       var del = el("button", "btn ghost small", "Meldung löschen");
       var bereit = false;
       del.onclick = function () {
@@ -292,12 +314,13 @@
       rueckmeldung: $("f-ant").checked, erstellt_von: state.email
     };
     var b = $("f-send"); b.disabled = true;
-    sb.from("meldungen").insert(row).then(function (r) {
+    sb.from("meldungen").insert(row).select().single().then(function (r) {
       b.disabled = false;
       if (r.error) return fehler(r.error);
       ["f-titel", "f-text", "f-ltxt", "f-lurl"].forEach(function (i) { $(i).value = ""; });
       $("f-ant").checked = false;
-      hint.textContent = "Gesendet. Die Partner sehen die Meldung, sobald sie die App öffnen.";
+      hint.textContent = "Gesendet. Jetzt noch deine Partner per WhatsApp informieren: ";
+      hint.appendChild(waKnopf(r.data, false, "Per WhatsApp teilen"));
       laden();
     });
   });

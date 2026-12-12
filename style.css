@@ -52,3 +52,5 @@ details summary{cursor:pointer;font-size:14px;font-weight:600;margin-top:8px}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .srow small{display:block;color:var(--mute);overflow-wrap:anywhere}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--tuerkis);outline-offset:2px}
+.btn.wa{background:#25D366;border-color:#25D366;color:#073b1d}
+#f-hint .btn.wa{margin-top:8px}
